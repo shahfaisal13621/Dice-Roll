@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dice Rolling App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f2f2f2;
+        }
+
+        #dice {
+            font-size: 100px;
+            margin: 20px;
+        }
+
+        #result {
+            font-size: 24px;
+            margin: 10px;
+            color: #333;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Dice Rolling App</h1>
+
+    <div id="dice">🎲</div>
+    <div id="result">Click roll to start</div>
+
+    <button onclick="rollDice()">Roll Dice</button>
+
+
+</body>
+<script>
+    function rollDice() {
+        let number = Math.floor(Math.random() * 6) + 1;
+
+        document.getElementById("result").innerHTML = "You got: " + number;
+
+        // simple visual representation using emoji
+        let diceFaces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+        document.getElementById("dice").innerHTML = diceFaces[number - 1];
+    }
+</script>
+
+</html>
